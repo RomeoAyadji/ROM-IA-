@@ -1,52 +1,85 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101827">
-  <title>ROM IA</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: #101827;
-      color: #f8fafc;
-      font-family: Arial, sans-serif;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-    }
-    main {
-      width: 100%;
-      max-width: 520px;
-      text-align: center;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 20px;
-      padding: 28px 20px;
-      box-shadow: 0 16px 40px rgba(0,0,0,.25);
-    }
-    h1 { color: #36d6a0; margin: 0 0 10px; }
-    p { line-height: 1.5; color: #cbd5e1; }
-    .status {
-      display: inline-block;
-      margin-top: 14px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: #123b34;
-      color: #8cf0ce;
-      font-size: 14px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>ROM IA - Assistant intelligent</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#f8fafc;font-family:Arial,sans-serif;min-height:100vh;display:flex;justify-content:center;padding:15px}
+.app{width:100%;max-width:520px;height:90vh;min-height:500px;background:#1e293b;border:1px solid #334155;border-radius:20px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 16px 40px #0005}
+header{text-align:center;padding:20px;border-bottom:1px solid #334155}
+.logo{font-size:28px;font-weight:bold;color:#60a5fa}
+header p{font-size:13px;color:#94a3b8}
+.status{font-size:12px;color:#4ade80}
+.messages{flex:1;overflow-y:auto;padding:15px}
+.message{padding:12px 15px;border-radius:15px;margin:10px 0;max-width:88%;line-height:1.5;white-space:pre-wrap}
+.bot{background:#334155;margin-right:auto}
+.user{background:#2563eb;margin-left:auto}
+.input-area{display:flex;gap:8px;padding:12px;border-top:1px solid #334155}
+input{flex:1;min-width:0;padding:13px;border-radius:12px;border:1px solid #475569;background:#0f172a;color:white;font-size:15px;outline:none}
+button{border:0;border-radius:12px;background:#2563eb;color:white;padding:12px 16px;font-weight:bold}
+button:active{background:#1d4ed8}
+footer{text-align:center;color:#64748b;font-size:11px;padding:8px}
+</style>
 </head>
 <body>
-  <main>
-    <h1>ROM IA 🤖</h1>
-    <p>Ton assistant intelligent en informatique, GSM, électronique et réseaux.</p>
-    <h2>Bienvenue !</h2>
-    <p>ROM IA est en construction. Son interface de discussion et son intelligence artificielle seront ajoutées progressivement.</p>
-    <span class="status">Projet en construction 🚀</span>
-  </main>
+<div class="app">
+<header>
+<div class="logo">🤖 ROM IA</div>
+<p>Ton assistant technique personnel</p>
+<div class="status">● Assistant disponible</div>
+</header>
+<div class="messages" id="messages">
+<div class="message bot">Bonjour ! Je suis ROM IA 🤖
+
+Ton assistant spécialisé en :
+💻 Informatique
+📱 GSM et téléphones
+🔌 Électronique
+🌐 Réseaux
+
+Décris-moi ton problème technique !</div>
+</div>
+<div class="input-area">
+<input id="question" type="text" placeholder="Écris ton message..." autocomplete="off">
+<button id="send">Envoyer</button>
+</div>
+<footer>ROM IA • Version 2.0 • Prototype</footer>
+</div>
+<script>
+const messages=document.getElementById("messages");
+const input=document.getElementById("question");
+const send=document.getElementById("send");
+function addMessage(text,type){
+ const div=document.createElement("div");
+ div.className="message "+type;
+ div.textContent=text;
+ messages.appendChild(div);
+ messages.scrollTop=messages.scrollHeight;
+}
+function answer(q){
+ q=q.toLowerCase();
+ if(q.includes("bonjour")||q.includes("salut")) return "Bonjour ! 😊 Comment puis-je t'aider aujourd'hui ?";
+ if(q.includes("charge")||q.includes("charger")) return "📱 PROBLÈME DE CHARGE\n\n1. Essaie un autre câble.\n2. Teste un autre chargeur compatible.\n3. Vérifie visuellement le port de charge.\n4. Redémarre le téléphone.\n5. Si le problème persiste, le connecteur ou le circuit de charge peut être en cause.\n\nQuel est le modèle de ton téléphone ?";
+ if(q.includes("lent")||q.includes("ralenti")) return "💻 TÉLÉPHONE OU PC LENT\n\n1. Redémarre l'appareil.\n2. Libère de l'espace de stockage.\n3. Ferme les applications inutilisées.\n4. Vérifie les applications récemment installées.\n\nTon appareil est-il un téléphone ou un ordinateur ?";
+ if(q.includes("wifi")||q.includes("internet")||q.includes("réseau")) return "🌐 PROBLÈME DE RÉSEAU\n\n1. Vérifie que le Wi-Fi ou les données mobiles sont activés.\n2. Redémarre ton appareil.\n3. Redémarre le routeur si tu utilises le Wi-Fi.\n4. Vérifie si d'autres appareils ont Internet.\n\nQuel appareil utilises-tu ?";
+ if(q.includes("batterie")||q.includes("autonomie")) return "🔋 PROBLÈME DE BATTERIE\n\n1. Vérifie les applications qui consomment beaucoup.\n2. Réduis la luminosité.\n3. Observe si le téléphone chauffe anormalement.\n4. Si la batterie est gonflée, cesse de l'utiliser et ne la perce pas.";
+ if(q.includes("ordinateur")||q.includes("pc")) return "💻 Je peux t'aider pour ton ordinateur : Windows, installation, logiciels, matériel et dépannage.\n\nDécris précisément la panne et ce qui apparaît à l'écran.";
+ if(q.includes("écran")||q.includes("affichage")) return "📱 PROBLÈME D'ÉCRAN\n\nDis-moi si ton écran est noir, cassé, tactilement bloqué ou s'il affiche des lignes. Je pourrai t'orienter vers les vérifications adaptées.";
+ return "Je veux mieux comprendre ton problème. 🤔\n\nPrécise :\n1. Le nom ou modèle de l'appareil.\n2. Le problème rencontré.\n3. Ce que tu as déjà essayé.\n\nJe pourrai ainsi mieux t'orienter.";
+}
+function talk(){
+ const q=input.value.trim();
+ if(!q)return;
+ addMessage(q,"user");
+ input.value="";
+ const response=answer(q);
+ setTimeout(()=>addMessage(response,"bot"),300);
+}
+send.addEventListener("click",talk);
+input.addEventListener("keydown",e=>{if(e.key==="Enter")talk();});
+</script>
 </body>
 </html>
